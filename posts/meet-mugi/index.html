@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfcfa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#11141d" media="(prefers-color-scheme: dark)">
   <title>Meet Mugi: the shiba who lives in my smart home dashboard</title>
   <meta name="description" content="An over-customized smart home: a cozy illustrated room scene as the dashboard, a virtual shiba with moods, and a climate loop that tries the fan before the AC.">
   <meta property="og:title" content="Meet Mugi: the shiba who lives in my smart home dashboard">
@@ -10,17 +12,15 @@
   <meta property="og:image" content="https://sancerio.github.io/mugi-house/assets/img/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:url" content="https://sancerio.github.io/mugi-house/posts/meet-mugi/">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="preload" href="../../assets/fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../../assets/style.css">
   <link rel="icon" href="../../assets/img/favicon.png">
 </head>
 <body>
   <header class="site-head">
-    <span class="paw" aria-hidden="true">🐾</span>
-    <a href="../../">Mugi's House</a>
-    <nav><a href="https://sancerio.github.io/">All projects</a><a href="../../">Posts</a><a href="../../feed.xml">RSS</a></nav>
+    <a class="home" href="../../"><span class="paw" aria-hidden="true">🐾</span>Mugi's House</a>
+    <nav><a href="https://sancerio.github.io/">All projects</a></nav>
   </header>
 
   <main>
@@ -30,7 +30,7 @@
       <p class="lede">My apartment's control panel isn't a grid of toggles. It's a little illustrated living room and bedroom, with the real fan spinning, the real light glowing, and a virtual shiba called Mugi wandering between them. Google Home would never let me build this. With AI coding agents, I could just describe it and build it anyway. This is how it's built, and what I learned over-customizing it.</p>
 
       <figure>
-        <video controls playsinline preload="metadata" poster="../../assets/img/poster.jpg">
+        <video width="1920" height="1080" controls playsinline preload="metadata" poster="../../assets/img/poster.jpg">
           <source src="../../assets/video/mugi-tour.mp4" type="video/mp4">
         </video>
         <figcaption>A minute in Mugi's house: rooms, moods, fetch, festive costumes, and the Nest Hub kiosk.</figcaption>
@@ -70,7 +70,7 @@
 
       <h2>Remotes that look like remotes</h2>
       <figure>
-        <img src="../../assets/img/remotes.jpg" alt="Three remotes drawn in the dashboard: a Philips TV remote, a Mitsubishi air-conditioner remote with an LCD showing 26°C, and a Fanz ceiling-fan remote" loading="lazy">
+        <img src="../../assets/img/remotes.jpg" width="1980" height="1080" alt="Three remotes drawn in the dashboard: a Philips TV remote, a Mitsubishi air-conditioner remote with an LCD showing 26°C, and a Fanz ceiling-fan remote" loading="lazy">
         <figcaption>The TV, AC and ceiling-fan remotes, drawn after the real ones. Every key is tappable.</figcaption>
       </figure>
       <p>Tap a device in the room and its sheet slides in with quick controls on top and, underneath, <strong>the actual remote</strong>, drawn key for key as an SVG. The Philips has its Netflix and color keys, the Mitsubishi has its little LCD (showing the room's temperature), and the Fanz fan remote has its round speed dial. Tapping a key on the drawing sends the same signal the real key would.</p>
@@ -83,14 +83,12 @@
 
       <h2>The shape of it</h2>
       <p>The whole thing runs on a Mac mini in a cupboard. No cloud service in the middle.</p>
-<pre class="diagram">  Nest Hubs (cast)      phone / laptop        room phone (S20+)
-        │                     │                  lux · voice
-        └────────── Next.js dashboard ───────────────┘
-                         │  /api
-                 FastAPI backend (Mac mini)
-      ┌───────────┬──────┴──────┬──────────────┬─────────────┐
-   Auto Loop    Mugi's brain   devices        weather · buses  SQLite
-  (pure policy) (LLM, no tools) IR / RF / Cast  open data APIs   history</pre>
+      <ul class="layers">
+        <li><strong>Screens</strong><span>Nest Hubs (cast), phone and laptop, and the room phone for light and voice</span></li>
+        <li><strong>Next.js dashboard</strong><span>Draws the rooms and talks to the backend over <code>/api</code></span></li>
+        <li><strong>FastAPI backend on the Mac mini</strong><span>Auto Loop (pure policy), Mugi's brain (a language model with no tools) and SQLite history</span></li>
+        <li><strong>The outside world</strong><span>Devices over IR, RF and Cast, plus open data for weather and buses</span></li>
+      </ul>
       <ul>
         <li><strong>FastAPI backend.</strong> A small Python service run by <code>launchd</code>. Route handlers stay thin; the decision-making lives in pure modules (the climate controller, fan assist, Mugi's line picker) with no clocks, sleeps or device calls in them, so they're easy to unit-test.</li>
         <li><strong>Next.js dashboard.</strong> The rooms are hand-drawn SVG components. State polls every few seconds; every visual detail is derived from it.</li>
@@ -99,8 +97,8 @@
 
       <h2>Mugi</h2>
       <figure class="duo">
-        <img src="../../assets/img/mugi-day.jpg" alt="Mugi the cartoon shiba in the illustrated living room, with a speech bubble" loading="lazy">
-        <img src="../../assets/img/mugi-fetch.jpg" alt="Mugi chasing a tennis ball across the living room floor" loading="lazy">
+        <img src="../../assets/img/mugi-day.jpg" width="1440" height="810" alt="Mugi the cartoon shiba in the illustrated living room, with a speech bubble" loading="lazy">
+        <img src="../../assets/img/mugi-fetch.jpg" width="1440" height="810" alt="Mugi chasing a tennis ball across the living room floor" loading="lazy">
         <figcaption>Pet him for hearts and a line. Long-press for fetch.</figcaption>
       </figure>
       <p>Mugi is part Tamagotchi, part house spirit. He keeps a schedule that every screen agrees on: breakfast and dinner in the living room, a walk through the doorway to the other room every half hour, butterfly patrol in the daytime, asleep in the bedroom at night. If you're looking at the living room when he leaves, you see him trot out of the door; the bedroom Hub sees him arrive.</p>
@@ -113,7 +111,7 @@
       <h3>Moods and seasons</h3>
       <p>Four one-tap mood scenes (Welcome home, Focus, Movie night, Goodnight) are built only from commands the dashboard already sends, planned against the current state, so they only press what actually needs to change.</p>
       <figure>
-        <img src="../../assets/img/seasons.jpg" alt="A grid of the room decorated for Halloween, Christmas, Lunar New Year, Deepavali, Mid-Autumn and more" loading="lazy">
+        <img src="../../assets/img/seasons.jpg" width="2400" height="900" alt="A grid of the room decorated for Halloween, Christmas, Lunar New Year, Deepavali, Mid-Autumn and more" loading="lazy">
         <figcaption>The house dresses up on its own around holidays, and so does Mugi.</figcaption>
       </figure>
       <p>Around holidays the rooms decorate themselves and Mugi gets a costume: a witch hat for Halloween, a floppy Santa hat for Christmas, a red silk cap for Lunar New Year, rabbit ears for Mid-Autumn, marigolds for Deepavali, and a few more. A <code>?season=</code> query previews any of them out of season, which is how this post got its pictures.</p>
@@ -141,7 +139,7 @@
         <li><strong>Hands off:</strong> touching the AC yourself pauses the loop. It never fights you.</li>
       </ul>
       <figure>
-        <img src="../../assets/img/auto-loop.jpg" alt="The climate sheet showing the Auto Loop's current decision, PI Boost 25C, with an explanation and a 12-hour room temperature chart" loading="lazy">
+        <img src="../../assets/img/auto-loop.jpg" width="700" height="1000" alt="The climate sheet showing the Auto Loop's current decision, PI Boost 25C, with an explanation and a 12-hour room temperature chart" loading="lazy">
         <figcaption>The climate sheet explains the current decision in plain words, and Mugi narrates the room's day.</figcaption>
       </figure>
 
@@ -153,7 +151,7 @@
 
       <h2>The Hub kiosk</h2>
       <figure>
-        <img src="../../assets/img/hub.jpg" alt="The Nest Hub kiosk view: the room scene with a big clock, weather and a controls dock" loading="lazy">
+        <img src="../../assets/img/hub.jpg" width="1600" height="900" alt="The Nest Hub kiosk view: the room scene with a big clock, weather and a controls dock" loading="lazy">
         <figcaption>On the Nest Hub: big temperature, clock, weather, next bus, and a dock for the light, fan, climate and moods.</figcaption>
       </figure>
       <p>The Hub gets its own layout: no scrolling, big type, and a dock along the bottom with the light, fan, climate and mood buttons. When the room goes dark at night (the room phone's light sensor says so) the Hub fades to a dim clock so it doesn't light up the bedroom, and the first tap only wakes it. That way you can't switch something by accident in the dark.</p>
@@ -180,10 +178,15 @@
       </ul>
       <p>And if your smart home app won't let you, that's no longer the end of the conversation. Describe what you'd love to see on your screen, build it one small, tested change at a time with an AI pair programmer, and keep the decisions for yourself. Questions welcome. Mugi says <em>*tail wag*</em>.</p>
     </article>
+    <nav class="post-next" aria-label="Read next">
+      <p class="meta">Read next</p>
+      <a href="../christmas-in-3d/">It never snows in Singapore, so I made it snow in my living room</a>
+    </nav>
   </main>
 
   <footer class="site-foot">
-    Mugi's House · a cozy, over-customized smart home · Illustrations and code are the author's own.
+    <p>Mugi's House, a cozy, over-customized smart home. Illustrations and code are the author's own.</p>
+    <nav aria-label="Footer"><a href="../../">Posts</a><a href="../../feed.xml">RSS</a><a href="https://sancerio.github.io/">All projects</a></nav>
   </footer>
 </body>
 </html>

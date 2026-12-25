@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfcfa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#11141d" media="(prefers-color-scheme: dark)">
   <title>It never snows in Singapore, so I made it snow in my living room</title>
   <meta name="description" content="My smart home dashboard is now a 3D version of my actual home, with a Christmas tree, snow outside the window, and Mugi in a Santa suit.">
   <meta property="og:title" content="It never snows in Singapore, so I made it snow in my living room">
@@ -10,17 +12,15 @@
   <meta property="og:image" content="https://sancerio.github.io/mugi-house/assets/img/christmas/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:url" content="https://sancerio.github.io/mugi-house/posts/christmas-in-3d/">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="preload" href="../../assets/fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../../assets/style.css">
   <link rel="icon" href="../../assets/img/favicon.png">
 </head>
 <body>
   <header class="site-head">
-    <span class="paw" aria-hidden="true">🐾</span>
-    <a href="../../">Mugi's House</a>
-    <nav><a href="https://sancerio.github.io/">All projects</a><a href="../../">Posts</a><a href="../../feed.xml">RSS</a></nav>
+    <a class="home" href="../../"><span class="paw" aria-hidden="true">🐾</span>Mugi's House</a>
+    <nav><a href="https://sancerio.github.io/">All projects</a></nav>
   </header>
 
   <main>
@@ -30,7 +30,7 @@
       <p class="lede">My smart home dashboard used to be a drawing of my home. This week it became a 3D version of it, just in time for Christmas.</p>
 
       <figure>
-        <video autoplay controls muted loop playsinline poster="../../assets/img/christmas/morning.jpg" aria-label="A 3D living room at Christmas with snow falling outside. Mugi the shiba, in a Santa hat and red suit, fetches a tennis ball, then the view moves in on him, the tree and the window">
+        <video width="1920" height="1080" autoplay controls muted loop playsinline poster="../../assets/img/christmas/morning.jpg" aria-label="A 3D living room at Christmas with snow falling outside. Mugi the shiba, in a Santa hat and red suit, fetches a tennis ball, then the view moves in on him, the tree and the window">
           <source src="../../assets/video/christmas-room-new-wave.mp4" type="video/mp4">
         </video>
         <figcaption>10:30 on a tropical Christmas morning, with a game of fetch. No sound.</figcaption>
@@ -45,7 +45,7 @@
       <h2>The sun is real. The snow isn't.</h2>
       <p>The daylight follows where the sun actually is over Singapore. A patch of sun crosses the floor through the day, and Mugi likes to sunbathe in it. After sunset the sky turns pink, the windows across the way light up, and the tree does most of the work.</p>
       <figure>
-        <img src="../../assets/img/christmas/evening.jpg" alt="The same 3D living room at dusk, lit by the glowing Christmas tree, with a pink sky and lit windows outside" loading="lazy">
+        <img src="../../assets/img/christmas/evening.jpg" width="1920" height="1080" alt="The same 3D living room at dusk, lit by the glowing Christmas tree, with a pink sky and lit windows outside" loading="lazy">
         <figcaption>The same room at 7:32 in the evening.</figcaption>
       </figure>
       <p>The snow is pure wishful thinking. The house dresses up for eight different holidays, and Christmas brings the tree, the wreath, the string lights, the presents and the weather we never get.</p>
@@ -55,7 +55,7 @@
 
       <h2>The room is the remote</h2>
       <figure>
-        <img src="../../assets/img/christmas/controls.jpg" alt="The full dashboard: the 3D room fills the screen, with small on and off switches beside the AC, fan, TV and display, and weather and bus times along the top" loading="lazy">
+        <img src="../../assets/img/christmas/controls.jpg" width="1920" height="1080" alt="The full dashboard: the 3D room fills the screen, with small on and off switches beside the AC, fan, TV and display, and weather and bus times along the top" loading="lazy">
         <figcaption>The whole dashboard, with sample readings. Each switch sits next to the thing it controls.</figcaption>
       </figure>
       <p>Once the room looked real, the cards of buttons around it felt out of place. Now each device wears a small tag that says what it's doing, with a switch on it. Tap the tag and the view walks up to the device, with its everyday controls beside it.</p>
@@ -68,10 +68,15 @@
         <p><strong>Merry Christmas</strong> from me and Mugi. He has asked me to point out that the presents are not real either.</p>
       </div>
     </article>
+    <nav class="post-next" aria-label="Read next">
+      <p class="meta">Read next</p>
+      <a href="../meet-mugi/">Meet Mugi: the shiba who lives in my smart home dashboard</a>
+    </nav>
   </main>
 
   <footer class="site-foot">
-    Mugi's House · a cozy, over-customized smart home · Illustrations and code are the author's own.
+    <p>Mugi's House, a cozy, over-customized smart home. Illustrations and code are the author's own.</p>
+    <nav aria-label="Footer"><a href="../../">Posts</a><a href="../../feed.xml">RSS</a><a href="https://sancerio.github.io/">All projects</a></nav>
   </footer>
 </body>
 </html>
