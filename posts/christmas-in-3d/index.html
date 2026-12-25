@@ -19,53 +19,50 @@
 </head>
 <body>
   <header class="site-head">
-    <a class="home" href="../../"><span class="paw" aria-hidden="true">🐾</span>Mugi's House</a>
+    <a class="home" href="../../"><span class="paw" aria-hidden="true">🐾</span>Mugi’s House</a>
     <nav><a href="https://sancerio.github.io/">All projects</a></nav>
   </header>
 
   <main>
     <article>
-      <p class="meta">December 2026 · about 3 minutes</p>
+      <p class="meta">December 2026 · about 2 minutes</p>
       <h1>It never snows in Singapore, so I made it snow in my living room</h1>
-      <p class="lede">My smart home dashboard used to be a drawing of my home. This week it became a 3D version of it, just in time for Christmas.</p>
+      <p class="lede">It’s 10:30 on a tropical Christmas morning, and it’s snowing outside my living room window. At least, it is on my dashboard.</p>
 
       <figure>
-        <video width="1920" height="1080" autoplay controls muted loop playsinline poster="../../assets/img/christmas/morning.jpg" aria-label="A 3D living room at Christmas with snow falling outside. Mugi the shiba, in a Santa hat and red suit, fetches a tennis ball, then the view moves in on him, the tree and the window">
+        <video autoplay controls muted loop playsinline width="1920" height="1080" poster="../../assets/img/christmas/morning.jpg" aria-label="A 3D living room at Christmas with snow falling outside. Mugi the shiba, in a Santa hat and red suit, fetches a tennis ball, then the view moves in on him, the tree and the window">
           <source src="../../assets/video/christmas-room-new-wave.mp4" type="video/mp4">
         </video>
         <figcaption>10:30 on a tropical Christmas morning, with a game of fetch. No sound.</figcaption>
       </figure>
+      <p>If you’re new here, this is the page I use to control the fan, light, AC and TV in my apartment. Mugi is the virtual shiba who lives in it, and <a href="../meet-mugi/">the first post</a> is about him.</p>
+      <p>The rooms used to be flat drawings. This week they became 3D, right down to the drying rack on the balcony. They still show what’s going on at home. When the real fan is on, this one spins, and when the real light is on, it shines from the lamp under the fan.</p>
 
-      <p>If you're new here: this is the page I use to control the fan, light, AC and TV in my apartment. Mugi is the virtual shiba who lives in it. <a href="../meet-mugi/">The first post</a> explains how it all works.</p>
-
-      <h2>From a drawing to a room</h2>
-      <p>The old rooms were flat drawings. Now the living room and bedroom are modeled in 3D and drawn live in the browser with three.js, right down to the drying rack on the balcony.</p>
-      <p>As before, the room shows what the house is doing. When the real fan is on, this one spins. When the real light is on, it shines from the lamp under the fan.</p>
-
-      <h2>The sun is real. The snow isn't.</h2>
-      <p>The daylight follows where the sun actually is over Singapore. A patch of sun crosses the floor through the day, and Mugi likes to sunbathe in it. After sunset the sky turns pink, the windows across the way light up, and the tree does most of the work.</p>
+      <h2>Is any of it real?</h2>
+      <p>The sun is. It follows where the sun actually is over Singapore, so a patch of light crosses the floor through the day, and Mugi likes to lie in it. After sunset the sky turns pink, the windows across the way light up, and the tree does most of the work.</p>
       <figure>
         <img src="../../assets/img/christmas/evening.jpg" width="1920" height="1080" alt="The same 3D living room at dusk, lit by the glowing Christmas tree, with a pink sky and lit windows outside" loading="lazy">
         <figcaption>The same room at 7:32 in the evening.</figcaption>
       </figure>
-      <p>The snow is pure wishful thinking. The house dresses up for eight different holidays, and Christmas brings the tree, the wreath, the string lights, the presents and the weather we never get.</p>
+      <p>The snow is pure wishful thinking. The house dresses up for eight different holidays, and for Christmas it gets a tree, a wreath, string lights, presents and the weather we never have.</p>
+      <p>Mugi gets a Santa hat, a red suit and a little bell. He’s the same dog with the same habits, but now he has fur, or at least many thin layers pretending to be fur. You can still pet him.</p>
 
-      <h2>Mugi got fluffy</h2>
-      <p>Mugi is the same dog with the same habits, but now he has real fur, or at least many thin layers pretending to be fur. For Christmas he wears a Santa hat, a red suit and a little bell. You can still pet him.</p>
-
-      <h2>The room is the remote</h2>
+      <h2>Where did the buttons go?</h2>
+      <p>I used to have cards full of buttons around the room. Once the room looked like my living room, they looked out of place. So now each thing in it has a small tag that says what it’s doing, with a switch on it. If I want more than on and off, I tap the tag, and the view walks up to the AC or the fan and shows me the rest.</p>
       <figure>
-        <img src="../../assets/img/christmas/controls.jpg" width="1920" height="1080" alt="The full dashboard: the 3D room fills the screen, with small on and off switches beside the AC, fan, TV and display, and weather and bus times along the top" loading="lazy">
-        <figcaption>The whole dashboard, with sample readings. Each switch sits next to the thing it controls.</figcaption>
+        <picture>
+          <source media="(max-width: 40rem)" srcset="../../assets/img/christmas/controls-phone.jpg" width="1050" height="1200">
+          <img src="../../assets/img/christmas/controls.jpg" width="1920" height="1080" alt="The 3D room with small on and off switches beside the AC, the fan and its light" loading="lazy">
+        </picture>
+        <figcaption>Each switch sits next to the thing it controls.</figcaption>
       </figure>
-      <p>Once the room looked real, the cards of buttons around it felt out of place. Now each device wears a small tag that says what it's doing, with a switch on it. Tap the tag and the view walks up to the device, with its everyday controls beside it.</p>
 
-      <h2>Making it run on an old laptop</h2>
-      <p>My laptop is an older Intel MacBook, and the first version crawled on it at 20 to 24 frames a second. The fix was to stop redrawing things that don't move. The still parts of the room are rendered carefully once and kept as a picture. After that only Mugi, the fan, the snow and anything else that moves are drawn on top. That brought it up to a smooth 60.</p>
-      <p>The two Nest Hubs aren't strong enough for any of this, so they keep the flat drawing. They still get the snow.</p>
+      <h2>Would it run on my old laptop?</h2>
+      <p>Barely, at first. I have an older Intel MacBook, and it crawled along at 20 to 24 frames a second. It was drawing the whole room again for every frame, including the sofa, which hasn’t moved all week. Now the things that stay still are drawn carefully once and kept as a picture. Only Mugi, the fan, the snow and whatever else is moving get drawn on top. That brought it up to a smooth 60.</p>
+      <p>The two Nest Hubs aren’t strong enough for any of this, so they keep the flat drawing. They still get the snow.</p>
 
       <div class="note">
-        <p><strong>Merry Christmas</strong> from me and Mugi. He has asked me to point out that the presents are not real either.</p>
+        <p>Merry Christmas from me and Mugi. He has asked me to point out that the presents aren’t real either.</p>
       </div>
     </article>
     <nav class="post-next" aria-label="Read next">
@@ -75,7 +72,7 @@
   </main>
 
   <footer class="site-foot">
-    <p>Mugi's House, a cozy, over-customized smart home. Illustrations and code are the author's own.</p>
+    <p>Mugi’s House, a cozy, over-customized smart home. Illustrations and code are the author’s own.</p>
     <nav aria-label="Footer"><a href="../../">Posts</a><a href="../../feed.xml">RSS</a><a href="https://sancerio.github.io/">All projects</a></nav>
   </footer>
 </body>

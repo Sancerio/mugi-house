@@ -149,6 +149,11 @@ article .layers li:last-child { margin-bottom: 0; }
 .layers strong { display: block; }
 .layers span { color: var(--ink-soft); }
 
+/* The deep end, folded away until someone wants it. */
+details { margin: 2rem 0; border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); }
+summary { min-height: 44px; padding: 0.75rem 0; font-family: var(--label); font-weight: 700; line-height: 1.35; color: var(--mint); cursor: pointer; }
+details[open] { padding-bottom: 0.5rem; }
+
 /* Notes read like Mugi talking: a cream bubble with a tail and a paw. */
 .note {
   position: relative; margin: 3rem 0 2rem; padding: 1.35rem 1.1rem 1rem;
@@ -170,10 +175,11 @@ article .lessons li { margin-bottom: 1.1em; }
 
 /* ---------- phones: pictures run edge to edge, text keeps its margin ---------- */
 @media (max-width: 40rem) {
-  .hero video, figure:not(.signal) > img, figure:not(.signal) > video, .post-card img {
+  .hero video, figure:not(.signal) > img, figure:not(.signal) > picture > img, figure:not(.signal) > video, .post-card img {
     width: calc(100% + 2 * var(--gutter)); max-width: none;
     margin-left: calc(-1 * var(--gutter)); margin-right: calc(-1 * var(--gutter)); border-radius: 0;
   }
+  .duo > img:first-child { display: none; }
 }
 
 /* ---------- wider screens ---------- */
