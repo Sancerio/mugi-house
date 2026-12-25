@@ -30,11 +30,11 @@
 .view img { display: block; width: 100%; height: auto; margin: 0; border-radius: 0; }
 .view > span { position: absolute; padding: 0.35rem 0.65rem; background: #141824e0; color: #fff; border-radius: 8px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .view > span b { font-size: 1.2rem; margin-left: 0.3rem; }
-.view .set { left: 34%; top: 4%; transition: background 0.3s; }
+.view .set { left: 26%; top: 3.5%; transition: background 0.3s; }
 .view.cold .set { background: #1668b8; }
-.view .room-now { left: 48%; top: 29%; }
+.view .room-now { left: 38%; top: 27%; }
 .view .clock { right: 3%; top: 4%; }
-.air { position: absolute; left: 7%; top: 12%; width: 25%; height: 40%; }
+.air { position: absolute; left: 4%; top: 11%; width: 21%; height: 36%; }
 .air path { fill: none; stroke: #e6f6ff; stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 14 60; opacity: 0.3; animation: air 2.6s linear infinite; }
 .air path:nth-child(even) { animation-delay: -1.3s; }
 .view.cold .air path { stroke: #bfe6ff; stroke-dasharray: 26 48; stroke-width: 3.4; opacity: 0.95; animation-duration: 1.3s; }
@@ -47,4 +47,4 @@
 .film .terms > .i { color: var(--lamp); }
 @media (min-width: 60rem) { .track canvas { height: 11rem; } }
 @media (prefers-reduced-motion: reduce) { .air path { animation: none; } }
-@media (max-width: 22rem) { .view > span { font-size: 0.72rem; padding: 0.3rem 0.5rem; } .view .room-now { left: 44%; } }
+@media (max-width: 22rem) { .view > span { font-size: 0.72rem; padding: 0.3rem 0.5rem; } .view .room-now { left: 36%; } }
