@@ -141,6 +141,9 @@ figcaption { margin-top: 0.6rem; font-family: var(--label); font-size: 0.83rem; 
   .duo figcaption { grid-column: 1 / -1; margin-top: 0; }
 }
 
+.hubs { display: grid; gap: 0.6rem; }
+@media (min-width: 60rem) { .hubs { grid-template-columns: 1fr 1fr; } .hubs figcaption { grid-column: 1 / -1; margin-top: 0; } }
+
 /* How the pieces connect, top to bottom, so it fits any width. */
 .layers { list-style: none; padding: 0; margin: 1.75rem 0; font-family: var(--label); font-size: 0.89rem; line-height: 1.45; }
 article .layers li { position: relative; margin: 0 0 1.6rem; padding: 0.8rem 1rem; background: var(--surface); border-radius: 10px; }

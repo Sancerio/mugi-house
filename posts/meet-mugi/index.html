@@ -16,6 +16,7 @@
   <link rel="preload" href="../../assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../../assets/style.css">
   <link rel="icon" href="../../assets/img/favicon.png">
+  <link rel="stylesheet" href="demos.css">
 </head>
 <body>
   <header class="site-head">
@@ -25,13 +26,13 @@
 
   <main>
     <article>
-      <p class="meta">November 2026 · about 6 minutes</p>
+      <p class="meta">November 2026 · about 11 minutes</p>
       <h1>Meet Mugi: the shiba who lives in my smart home dashboard</h1>
       <p class="lede">When I turn on the fan in my living room, a small cartoon dog tells me it’s breezy.</p>
 
       <figure>
         <video controls playsinline preload="metadata" width="1920" height="1080" poster="../../assets/img/poster.jpg">
-          <source src="../../assets/video/mugi-tour.mp4" type="video/mp4">
+          <source src="../../assets/video/mugi-tour.mp4?v=2" type="video/mp4">
         </video>
         <figcaption>A minute in Mugi’s house: rooms, moods, fetch, festive costumes, and the Nest Hub kiosk.</figcaption>
       </figure>
@@ -45,7 +46,7 @@
         <img src="../../assets/img/mugi-fetch.jpg" width="1440" height="810" alt="Mugi chasing a tennis ball across the living room floor" loading="lazy">
         <figcaption>Pet him for hearts and a line. Long-press for fetch.</figcaption>
       </figure>
-      <p>You can pet him, and he’ll do a trick and say something. I wanted what he says to come from what’s really going on at home. So every so often the Mac mini in my cupboard gathers a few plain facts, like it’s 30° and cloudy, the living-room fan is on and the bus leaves in four minutes. It hands them to a language model and asks for some short lines in Mugi’s voice. That’s all the model gets to do. It can’t switch anything on, and it isn’t allowed to make up numbers.</p>
+      <p>You can pet him, and he’ll do a trick and say something. I wanted what he says to come from what’s really going on at home. So every so often the Mac mini in my cupboard gathers a few plain facts, like it’s 30° and cloudy, the living-room fan is on and the bus leaves in four minutes. It hands them to a language model and asks for some short lines in Mugi’s voice. Each line comes back with a gesture, like a sniff or a yawn, so he moves while he talks. That’s all the model gets to do. It can’t switch anything on, and it isn’t allowed to make up numbers.</p>
       <p>He also dresses up. When a holiday comes around the rooms decorate themselves and Mugi gets a costume. He has a witch hat for Halloween, rabbit ears for Mid-Autumn and marigolds for Deepavali.</p>
       <figure>
         <picture>
@@ -57,61 +58,177 @@
 
       <h2>Couldn’t Google Home do this?</h2>
       <p>That’s where I started, with the Google Home app and a couple of Nest Hubs. They’re great when I say “Hey Google, turn off the fan.” But the app is a grid of tiles. I can rename them and move them around, and I can’t draw my living room. The screen on the Hub belongs to Google too. There’s no way to install an app on it, so it shows Google’s controls, a clock or my photos.</p>
-      <p>It turns out you can <em>cast</em> a web page to a Hub, the same way you’d put a slideshow on a TV. So that’s what my Mac mini does.</p>
-      <p>The funny thing is how easily Mugi gets kicked out. If I ask Google a question, or a timer goes off, Google takes the screen back. When it’s done, the Hub forgets about my page and goes back to showing photos. So the Mac mini keeps an eye on both Hubs and quietly puts him back.</p>
-      <figure>
-        <img src="../../assets/img/hub.jpg" width="1600" height="1022" alt="The Nest Hub kiosk view: the room scene with a big clock, weather and a controls dock" loading="lazy">
-        <figcaption>On the Nest Hub: big temperature, clock, weather, next bus, and a dock for the light, fan, climate and moods.</figcaption>
+      <p>It turns out you can <em>cast</em> a web page to a Hub, the same way you’d put a slideshow on a TV. So that’s what my Mac mini does, once for the living room and once for the bedroom.</p>
+      <figure class="hubs">
+        <img src="../../assets/img/hub-living.jpg" width="1400" height="820" alt="The living room Nest Hub: the room with Mugi in it, the temperature, a clock, the weather and a row of controls" loading="lazy">
+        <img src="../../assets/img/hub-bedroom.jpg" width="1400" height="820" alt="The bedroom Nest Hub: the bedroom, its own temperature and controls, and a small portrait saying Mugi is hanging out in the living room" loading="lazy">
+        <figcaption>The living room Hub and the bedroom Hub, with sample readings. Mugi can only be in one room at a time, so the other Hub tells you where he went.</figcaption>
       </figure>
-      <p>At night, when the room goes dark, the Hub fades to a dim clock so it doesn’t light up the bedroom. The first tap only wakes it up. That way I can’t switch something on by accident in the dark.</p>
+      <p>The funny thing is how easily Mugi gets kicked out. If I ask Google a question, or a timer goes off, Google takes the screen back. When it’s done, the Hub forgets about my page and goes back to showing photos.</p>
+      <p>So the Mac mini checks both Hubs every 30 seconds. If one is playing music or a video, it leaves it alone. If a Hub has been showing photos for two minutes, I’m probably done with Google, so it quietly puts him back. And when the room is dark it lets go of the Hub, because Google’s own night clock is dimmer than anything I can draw on a web page.</p>
 
-      <h2>How does the picture know what’s on?</h2>
-      <p>Often it’s working from memory. The AC and the ceiling fan only understand their own remotes, so the Mac mini sends the same signal the remote would, and nothing comes back. It remembers what it last sent. When it hasn’t been able to check, the dashboard says <em>unverified</em>.</p>
-      <p>The ceiling light is the tricky one. Its remote has one button for color, and every press moves it along from off to white to orange to yellow. If I ask for orange, the Mac mini has to know where the light is now and count the presses. If somebody uses the wall remote in the meantime, the picture is wrong. Then I tap once to tell the dashboard what the light really looks like, and we’re back in step.</p>
-      <p>The AC is easier. You’d think the button for colder sends “colder”, but that remote sends everything at once, the mode and the temperature included, on every press. So the Mac mini learned one good signal from the real remote, and now it just changes the temperature inside it.</p>
-      <p>I had the remotes drawn too, key for key. The Philips has its Netflix button and the Mitsubishi has its little screen. Tap a key and it sends what the real one would.</p>
+      <h2>What happens when I tap fan speed 3?</h2>
+      <p>The ceiling fan has no Wi-Fi. It only knows its own remote, and as far as it can tell, that’s still what’s talking to it.</p>
+      <div class="route">
+        <svg viewBox="0 0 280 166" aria-hidden="true">
+            <defs>
+              <linearGradient id="porcelain" x2="0" y2="1"><stop stop-color="#fff6e7"/><stop offset="1" stop-color="#aaa9b1"/></linearGradient>
+              <linearGradient id="metal"><stop stop-color="#878b9a"/><stop offset=".12" stop-color="#e1e1e9"/><stop offset=".85" stop-color="#bcc0ca"/><stop offset="1" stop-color="#747c91"/></linearGradient>
+            </defs>
+            <ellipse cx="138" cy="148" rx="116" ry="8" fill="#080b17" opacity=".65"/>
+            <path d="M76 104h120l10 36q2 9-9 9H74q-9 0-7-9Z" fill="url(#porcelain)"/>
+            <rect x="22" y="6" width="230" height="135" rx="15" fill="url(#porcelain)"/>
+            <svg x="30" y="13" width="214" height="121" viewBox="109 53 1382 810" preserveAspectRatio="none" overflow="hidden">
+              <image href="../../assets/img/hub-living.jpg" width="1600" height="937"/>
+            </svg>
+            <circle cx="137" cy="10" r="1.6" fill="#242430"/>
+            <rect x="211" y="61" width="52" height="96" rx="10" fill="#0b1220" stroke="#a4afc6" stroke-width="2"/>
+            <rect x="215" y="67" width="44" height="84" rx="7" fill="#203149"/>
+            <path d="M225 86h24m-24 6h15" stroke="#97a8bf" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="237" cy="118" r="19" fill="none" stroke="#45ecc3" opacity=".45"/>
+            <circle cx="237" cy="118" r="14" fill="#45ecc3"/>
+            <text x="237" y="124" text-anchor="middle" font-size="17" fill="#092826" font-weight="800">3</text>
+          </svg>
+        <p><b>On the screen</b>The Hubs, my phone and my laptop all open the same web page. When I tap 3, the page sends a request over Wi-Fi.</p>
+      </div>
+      <div class="route">
+        <svg viewBox="0 0 280 166" aria-hidden="true">
+            <rect x="14" y="12" width="252" height="145" rx="9" fill="#97613e"/>
+            <rect x="22" y="19" width="236" height="128" rx="5" fill="#412d2c"/>
+            <path d="M22 19h236l-22 25H45Z" fill="#634036"/>
+            <path d="M22 147l28-30h179l29 30Z" fill="#c08a5b"/>
+            <path d="M44 132h190" stroke="#472c25" stroke-width="7" stroke-linecap="round"/>
+            <path d="M24 45h15m-15 61h15m201-61h15m-15 61h15" stroke="#b28761" stroke-width="6"/>
+            <rect x="57" y="83" width="166" height="47" rx="10" fill="url(#metal)"/>
+            <path d="M57 91q0-5 13-16l14-13q4-4 13-4h86q10 0 14 4l19 19q8 8 6 12H58Z" fill="#e4e5ef"/>
+            <ellipse cx="140" cy="76" rx="12" ry="6" fill="#707686"/>
+            <circle cx="206" cy="111" r="2.8" fill="#fff"/>
+            <g fill="none" stroke="#71f2ce" stroke-linecap="round" stroke-width="3"><path d="M120 36q20-16 40 0m-33 7q13-10 26 0m-19 7q6-5 12 0"/></g>
+          </svg>
+        <p><b>In the cupboard</b>The Mac mini gets the request. It runs the page (Next.js) and a Python service behind it (FastAPI), and the Python part looks up the signal for speed 3.</p>
+      </div>
+      <div class="route">
+        <svg viewBox="0 0 280 166" aria-hidden="true">
+            <defs><radialGradient id="glow"><stop stop-color="#ffbf74" stop-opacity=".45"/><stop offset="1" stop-color="#ffbf74" stop-opacity="0"/></radialGradient></defs>
+            <circle cx="166" cy="89" r="90" fill="url(#glow)"/>
+            <path d="M83 13h166" stroke="#73768c" stroke-width="3" stroke-linecap="round"/>
+            <path d="M151 14h30l-6 10h-18Z" fill="#c9b9a3"/>
+            <path d="M166 22v35" stroke="#d5c6b1" stroke-width="6"/>
+            <g transform="translate(166 59) scale(1 .44)" fill="#d5965d">
+              <path id="blade" d="M-8-8Q21-22 87-17Q103-17 99-4L94 9Q90 14 77 12L-9 7Z"/>
+              <use href="#blade" transform="rotate(120)"/><use href="#blade" transform="rotate(240)"/>
+            </g>
+            <ellipse cx="166" cy="71" rx="20" ry="10" fill="#ffe2a6"/>
+            <rect x="142" y="52" width="48" height="18" rx="8" fill="#64555b"/>
+            <g fill="none" stroke-linecap="round"><path d="M212 29q28 6 39 17m-93 52q-25-2-37-9" stroke="#ffc478" stroke-width="2"/>
+            <path d="M65 111q12 3 17 16M66 99q24 4 29 27M68 87q33 4 40 37" stroke="#45ecc3" stroke-width="3"/></g>
+            <rect x="17" y="127" width="62" height="22" rx="9" fill="#060b16" stroke="#44536a"/>
+            <ellipse cx="48" cy="128" rx="30" ry="7" fill="#384256"/>
+            <circle cx="48" cy="141" r="2" fill="#45ecc3"/>
+            <path d="M10 152h82" stroke="#a77a59" stroke-width="5" stroke-linecap="round"/>
+          </svg>
+        <p><b>In the living room</b>A small radio hub plays that signal, and the fan does what it would do for its remote.</p>
+      </div>
+      <p>Everything else in the apartment is a variation on that trip:</p>
+      <dl class="kit">
+        <dt>The AC and the TV</dt><dd>These listen for infrared, so a little Broadlink blaster in the room flashes the signal at them. It measures temperature and humidity too, which comes in handy later.</dd>
+        <dt>The two Nest Hubs</dt><dd>They’re reached over Cast, the same way your phone finds a TV.</dd>
+        <dt>An old Galaxy S20+</dt><dd>It tells the house how bright the room is, plays Mugi’s voice and listens for “Hey Mugi”. The speech is recognized on the phone itself.</dd>
+        <dt>Weather and buses</dt><dd>These come from public data, and every reading at home goes into a small SQLite database on the Mac mini.</dd>
+      </dl>
+
+      <h2>How do you teach a computer to be a remote?</h2>
+      <p>Mostly you let it listen. I press a button on the dashboard, point the real remote at the blaster and press a key within 30 seconds. The Mac mini keeps a recording, and playing it back is the same as pressing the key.</p>
+      <p>I had the remotes drawn too, key for key. The Philips has its Netflix button and the Mitsubishi has its little screen. Keys it hasn’t learned yet are dimmed.</p>
       <figure>
-        <img src="../../assets/img/remotes.jpg" width="1980" height="1080" alt="Three remotes drawn in the dashboard: a Philips TV remote, a Mitsubishi air-conditioner remote with an LCD showing 26°C, and a Fanz ceiling-fan remote" loading="lazy">
+        <img src="../../assets/img/remotes-tall.jpg" width="1472" height="1250" alt="Three remotes drawn in the dashboard: a Philips TV remote, a Mitsubishi air-conditioner remote with an LCD showing 27°C, and a Fanz ceiling-fan remote" loading="lazy">
         <figcaption>The TV, AC and ceiling-fan remotes, drawn after the real ones.</figcaption>
       </figure>
+      <p>The AC is where recordings weren’t enough. You’d think the button for colder sends “colder”, but that remote sends everything at once, the mode and the temperature and the fan, on every press. I’d have needed a recording for every combination.</p>
+      <p>So the Mac mini keeps one good recording, Cool at 23°, and edits it. The whole message is 18 bytes, and to change the temperature it only has to touch two of them.</p>
+      <div class="demo" id="ac-frame">
+        <h3>Write a message to the AC</h3>
+        <label for="degrees">Temperature <output for="degrees">25°</output></label>
+        <input id="degrees" type="range" min="20" max="28" step="1" value="25">
+        <div class="ends"><span>20°</span><span>28°</span></div>
+        <div class="bytes" aria-hidden="true"><span>23</span><span>CB</span><span>26</span><span>01</span><span>00</span><span>20</span><span>18</span><span class="temp">09</span><span>36</span><span>4B</span><span>00</span><span>00</span><span>00</span><span>00</span><span>00</span><span>00</span><span>00</span><span class="sum">D7</span></div>
+        <p class="verdict" aria-live="polite">25 − 16 = 9, so byte 8 is 09. The check at the end is D7.</p>
+        <small>The bytes are written in hex. The slider only changes this page, so my living room is safe.</small>
+      </div>
+      <p>The last byte is a checksum. Add up the other 17, keep the last two hex digits, and that’s how the AC can tell the message arrived in one piece. If I changed the temperature and forgot the checksum, the numbers wouldn’t add up.</p>
+
+      <h2>How does the picture know what’s on?</h2>
+      <p>Often it’s working from memory. The AC and the ceiling fan never answer, so all the Mac mini knows is what it last sent. It keeps that apart from what it has actually seen, and when it hasn’t been able to check, the dashboard says <em>unverified</em>.</p>
+      <p>The ceiling light is the tricky one. Its remote has one button for color, and every press moves it along from off to white to orange to yellow, and then back to off. If the light is white and I ask for orange, that’s one press. If it’s white and I ask for off, that’s three. So the Mac mini has to know where the light is now before it can count.</p>
+      <p>If somebody uses the wall remote in the meantime, the count is wrong. Then I tap once to tell the dashboard what the light really looks like, and we’re back in step. If it has lost track completely, it won’t press anything until I’ve told it.</p>
 
       <h2>Can it keep the room cool by itself?</h2>
       <p>It can, once I say yes. If it’s getting humid the house asks whether it should start, on the dashboard or on Telegram, and waits for an answer. After that it’s on its own with the remotes, like I would be.</p>
-      <p>It tries the fan first. Moving air feels cooler right away, and when you change the AC it takes about a quarter of an hour to notice. The fan goes by how warm the room feels, because 27° at 55% humidity and 27° at 75% feel completely different.</p>
-      <p>The AC comes on when the room reaches 25.8°. I’m aiming for 25.5°, so it starts by asking for 26° and only goes down to 25° if the room stays warm. When we get to 25.5° it leaves the AC running. A modern AC can slow itself down, and that’s gentler and cheaper than switching it off and on again.</p>
-      <p>Since it runs when I’m not watching, I set the limits myself. It gets 8 hours of cooling a day and waits at least 10 minutes between starts. And if I change the AC myself, it pauses and lets me have my way.</p>
+      <p>I call it the Auto Loop. Every minute it makes two decisions, one about the fan and one about the AC.</p>
+
+      <h3>Would you turn the fan up?</h3>
+      <p>Moving air feels cooler right away, and when you change the AC it takes about a quarter of an hour to notice. So the fan gets to go first. What it needs to know is how warm the room <em>feels</em>, and a thermometer can’t tell it that.</p>
+      <div class="demo" id="fan-demo">
+        <h3>The same chair at the same 26.2°</h3>
+        <p>It’s 32° outside and the fan is off. Try a dry afternoon, then a muggy one.</p>
+        <label for="humidity">Humidity <output for="humidity">65%</output></label>
+        <input id="humidity" type="range" min="45" max="85" step="5" value="65">
+        <div class="ends"><span>45%</span><span>85%</span></div>
+        <div class="stages" aria-hidden="true"><span>Off</span><span>Speed 2</span><span class="on">Speed 3</span><span>Speed 5</span></div>
+        <p class="verdict" aria-live="polite">Comfort score +0.480, so speed 3</p>
+        <small>The scores come from the same function that runs on the Mac mini.</small>
+      </div>
+      <p>At 55% the fan starts on 2, and at 80% it goes straight to 5, although the thermometer hasn’t moved. When the air is humid, sweat evaporates more slowly, so your body has a harder time cooling down.</p>
+      <p>The score is called PMV, short for Predicted Mean Vote. Imagine asking a room full of people how warm they feel, from −3 for cold to +3 for hot. PMV predicts the average answer. It has to guess who’s in the chair, so mine assumes somebody sitting down in a T‑shirt and light trousers. If I’ve just walked in from outside, it’s already wrong.</p>
+      <details>
+        <summary>What else goes into the comfort score?</summary>
+        <p>The formula is ISO 7730. I give it 1.1 met for activity, 0.5 clo for clothing and still air at 0.1 m/s, because I want to know how the room feels before the breeze.</p>
+        <p>Walls and windows get warm on a hot afternoon, and I don’t measure them. I add a tenth of the difference between outside and inside. In the example that’s 26.2 + 0.1 × (32 − 26.2), so the walls count as 26.8°.</p>
+        <p>Speeds 2, 3 and 5 start at +0.2, +0.4 and +0.6. Once the fan is on 3 it stays there until the score is below +0.25. Without that gap, a reading that wobbles around +0.4 would have the fan changing speed all afternoon. You can play with the other assumptions in Berkeley’s <a href="https://comfort.cbe.berkeley.edu/">thermal comfort tool</a>.</p>
+      </details>
+
+      <h3>Why ask for 26° when I want 25.5°?</h3>
+      <p>Because the remote only does whole degrees. The room I want sits right between two buttons, so the question for the Mac mini is when to press 25 and when to go back to 26.</p>
+      <p>Say the AC is already cooling at 26° and the room is stuck at 25.8°. That’s only 0.3° too warm. Would you press the button? I’d probably give it a while first, and that’s what the loop does.</p>
+      <div class="demo" id="pi-demo">
+        <h3>Let the room sit at 25.8°</h3>
+        <label for="minutes">Time waiting <output for="minutes">15 min</output></label>
+        <input id="minutes" type="range" min="0" max="30" step="5" value="15">
+        <div class="ends"><span>Just now</span><span>30 min</span></div>
+        <div class="score" aria-hidden="true"><i></i><i></i></div>
+        <div class="terms"><span>The gap now, 0.360</span><span>The wait, <span class="memory">0.072</span></span></div>
+        <p class="verdict" aria-live="polite">0.432, so stay at 26°</p>
+        <small>It asks for 25° once the score reaches 0.5.</small>
+      </div>
+      <p>At 30 minutes it presses 25, and the room is exactly as warm as it was at the start. All that changed is how long we’ve been waiting.</p>
+      <p>Engineers call this a PI controller. The P is for proportional, and it looks at the gap right now, 1.2 × 0.3 = 0.36. The I is for integral, and it’s a running total of the gap. Every five minutes at 25.8° adds another 0.024, so a stubborn afternoon ends up with more cooling than a warm five minutes.</p>
+      <p>When the room gets down to 25.3° it starts easing back to 26°. It doesn’t switch the AC off at 25.5°, because a modern AC can slow itself down, and that’s gentler and cheaper than stopping and starting.</p>
+      <details>
+        <summary>What stops the running total from running away?</summary>
+        <p>This part matters more than the 1.2 and the 0.08. Once the AC is already at 25° and the loop still wants more, the total stops growing, because the loop won’t ask for anything colder and I’d only be saving up complaints. It’s also capped at ±4. When the AC isn’t cooling it halves every five minutes, so the afternoon doesn’t follow us into the evening. This is called anti-windup.</p>
+        <p>Usually there’s a D in the name as well, for how fast things are changing. I left it out because the room is slow and the sensor is noisy, so it would mostly be reacting to noise. I do use the cooling rate as a brake. If the room is already dropping by 0.02° a minute, the loop doesn’t ask for more.</p>
+        <p>The readings are smoothed first, with each new one counting for 35%. Changes are at least 15 minutes apart. If cooling starts when the room is at 27.5° or more, it asks for 23° until we’re down to 26.5°, and then the loop takes over.</p>
+      </details>
+
+      <h3>What if it gets it wrong?</h3>
+      <p>It runs when I’m not watching, so I set the limits myself:</p>
+      <ul>
+        <li>It gets 8 hours of cooling a day. After that the AC stays off until tomorrow.</li>
+        <li>It waits at least 10 minutes between starts, to be kind to the compressor.</li>
+        <li>It turns the AC off if the room sits at 24° for 5 minutes, or at 24.5° for 15 minutes on the warmest setting.</li>
+        <li>If the room isn’t warm enough to cool but humidity has been at 65% for 15 minutes, it uses Dry instead.</li>
+        <li>If I change the AC myself, it pauses and lets me have my way.</li>
+      </ul>
+      <p>All of these decisions are plain functions. Readings go in, a decision comes out, and there’s no clock or AC anywhere in the code. That means I can test a whole hot afternoon in a moment without cooling anything down.</p>
       <figure>
         <img src="../../assets/img/auto-loop.jpg" width="700" height="760" alt="The climate sheet showing the Auto Loop's current decision, PI Boost 25C, with an explanation and a 12-hour room temperature chart" loading="lazy">
         <figcaption>The climate sheet explains the current decision in plain words, and Mugi narrates the room’s day.</figcaption>
       </figure>
-      <details>
-        <summary>The control loop, with the numbers</summary>
-        <p>It’s a PI controller that picks which temperature to ask the AC for. The AC’s own inverter does the rest.</p>
-        <ol>
-          <li><strong>Sense.</strong> Temperature and humidity are smoothed with an exponential moving average (α = 0.35). The loop also tracks how fast the room is warming or cooling.</li>
-          <li><strong>Error.</strong> <code>e = temperature − 25.5</code></li>
-          <li><strong>Output.</strong> <code>u = 1.2·e + 0.08·∫e</code> The second part builds up while the room stays warm, so a stubborn afternoon earns more cooling than a brief spike.</li>
-          <li><strong>Setpoint.</strong> If <code>u</code> passes 0.5, or the room is half a degree over target, and the room isn’t already cooling quickly, the loop asks for 25°. Below 25.3° it eases back toward 26°. It moves one degree at a time, at most every 15 minutes.</li>
-        </ol>
-        <p>I left out the derivative term. The room is slow and the sensor is noisy, so it would mostly amplify noise.</p>
-        <p>Anti-windup matters more than the gains. The integral is clamped to ±4 and frozen while the setpoint is already at its limit. It halves every five minutes when the AC isn’t cooling, so the afternoon’s demand doesn’t carry over into the evening.</p>
-        <p>There’s a dry mode as well. If humidity stays at 65% or above for 15 minutes in a warm room, the AC starts in Dry and goes back to Cool once the air is dry enough. The AC goes off if the room is at or below 24° for 5 minutes, or sits at 24.5° for 15 minutes at the warmest setting.</p>
-        <p>The fan’s comfort score is PMV (Predicted Mean Vote) from ISO 7730, where 0 is neutral and +0.5 is slightly warm. It counts humidity, a seated person in a T-shirt, and walls that are warmer than the air on a hot afternoon. The fan steps to 2, then 3, then 5, with some hysteresis so it doesn’t flap at a threshold.</p>
-      </details>
 
       <h2>Did I build all this myself?</h2>
       <p>I had a lot of help. A few years ago this would have stayed a sketch in my notes app, because the remotes, the drawings, the dog and the AC are each a weekend rabbit hole on their own.</p>
       <p>This time I asked AI, mostly Claude Code and Codex. I started in April, and there have been about 90 commits since. Sometimes all I say is “Mugi should dress up for Halloween.” The AI has a go at it, I look at it on the actual Hub, I say what’s off and we go again. The rooms and the dog are drawn in code, so it can do the drawing too. That’s how he ended up with eight holiday outfits.</p>
       <p>I still choose what’s worth building and try it on the real fan and the real AC. ChatGPT did name Mugi, though.</p>
-      <details>
-        <summary>What’s in the cupboard, and what it talks to</summary>
-        <ul class="layers">
-          <li><strong>Screens</strong><span>Two Nest Hubs, my phone and laptop, and an old Galaxy S20+ that senses light, plays Mugi’s voice and listens for “Hey Mugi”. Speech is recognized on the phone.</span></li>
-          <li><strong>Next.js dashboard</strong><span>Draws the rooms and talks to the backend over <code>/api</code></span></li>
-          <li><strong>FastAPI backend on the Mac mini</strong><span>Runs the Auto Loop and Mugi’s lines, and keeps the history in SQLite. The decision code is plain functions with no clocks or device calls in them, so it’s easy to test.</span></li>
-          <li><strong>Devices and data</strong><span>Broadlink RM4 Minis for the AC and TV, which also read temperature and humidity. An RF hub for the Fanz fans and lights. Open data for weather and buses.</span></li>
-        </ul>
-      </details>
 
       <h2>What if you want one?</h2>
       <p>You won’t need the same fan or the same AC. A small computer at home and a few cheap gadgets that can copy a remote will get you a long way. Then have your own room drawn, so it feels like yours.</p>
@@ -127,5 +244,6 @@
     <p>Mugi’s House, a cozy, over-customized smart home. Illustrations and code are the author’s own.</p>
     <nav aria-label="Footer"><a href="../../">Posts</a><a href="../../feed.xml">RSS</a><a href="https://sancerio.github.io/">All projects</a></nav>
   </footer>
+  <script src="demos.js"></script>
 </body>
 </html>
