@@ -6,6 +6,13 @@
     <description>Notes from an over-customized smart home: a cozy illustrated dashboard and a virtual shiba called Mugi.</description>
     <language>en</language>
     <item>
+      <title>It never snows in Singapore, so I made it snow in my living room</title>
+      <link>https://sancerio.github.io/mugi-house/posts/christmas-in-3d/</link>
+      <guid isPermaLink="false">christmas-in-3d</guid>
+      <pubDate>Fri, 25 Dec 2026 03:00:00 +0000</pubDate>
+      <description>The dashboard is now a 3D version of my actual home, with a tree, real sunlight, pretend snow, and Mugi in a Santa suit.</description>
+    </item>
+    <item>
       <title>Meet Mugi: the shiba who lives in my smart home dashboard</title>
       <link>https://sancerio.github.io/mugi-house/posts/meet-mugi/</link>
       <guid isPermaLink="false">meet-mugi</guid>
