@@ -16,7 +16,8 @@
   <link rel="preload" href="../../assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../../assets/style.css">
   <link rel="icon" href="../../assets/img/favicon.png">
-  <link rel="stylesheet" href="demos.css?v=2">
+  <link rel="stylesheet" href="demos.css?v=3">
+  <link rel="stylesheet" href="pi.css">
 </head>
 <body>
   <header class="site-head">
@@ -187,29 +188,49 @@
         <p>Speeds 2, 3 and 5 start at +0.2, +0.4 and +0.6. Once the fan is on 3 it stays there until the score is below +0.25. Without that gap, a reading that wobbles around +0.4 would have the fan changing speed all afternoon. You can play with the other assumptions in Berkeley’s <a href="https://comfort.cbe.berkeley.edu/">thermal comfort tool</a>.</p>
       </details>
 
-      <h3>Should it turn the AC down, or wait?</h3>
-      <p>The fan can only move the air that’s already there. If the room itself is too warm, that’s a job for the AC, and the AC is slow. Press the button too early and you’ve cooled a room that was about to get there by itself. Press it too late and you’ve been sitting there feeling warm.</p>
-      <p>The simplest rule would be to pick a temperature and turn the AC down whenever the room goes above it. But that rule can’t tell a room that has just become a little warm from one that’s been a little warm for half an hour. I’d leave the first one alone and do something about the second.</p>
-      <p>So the loop uses a <em>PI controller</em>, the same idea that helps cruise control hold a car’s speed up a hill. It looks at the gap between the room I have and the room I’d like, and asks two questions about it.</p>
-      <ul>
-        <li><strong>P is for proportional. How big is the gap right now?</strong> The further off we are, the harder it pushes.</li>
-        <li><strong>I is for integral. How long has the gap been there?</strong> It keeps a running total, so a small gap that won’t go away gets harder and harder to ignore.</li>
-      </ul>
-      <p>Both of them need a temperature to measure from. I set mine to 25.5°, and you could pick another one and the rest would work the same way. The AC never hears that number, because its remote only does whole degrees. The loop normally asks for 26° and uses the two answers to decide when the room needs some time at 25°.</p>
-      <p>Say the AC is already on 26° and the room is stuck at 25.8°. That’s a gap of 0.3°. Would you press the button? Drag the slider and see when the loop does.</p>
-      <div class="demo" id="pi-demo">
-        <h3>The room is stuck at 25.8°</h3>
-        <label for="minutes">Time waiting <output for="minutes">15 min</output></label>
-        <input id="minutes" type="range" min="0" max="30" step="5" value="15">
-        <div class="ends"><span>Just now</span><span>30 min</span></div>
-        <div class="score" aria-hidden="true"><i></i><i></i></div>
-        <div class="terms"><span>P, how big: 0.360</span><span>I, how long: <span class="memory">0.072</span></span></div>
-        <p class="verdict" aria-live="polite">0.432, so stay at 26°</p>
-        <small>P and I add up to one score. At 0.5 the loop asks for 25°.</small>
+      <h3>What does cruise control know about air conditioning?</h3>
+      <p>The fan can only move the air that’s already there. If the room itself is too warm, that’s a job for the AC, and the AC is slow. So how does the loop know when to ask for more cooling and when to wait?</p>
+      <p>It’s the same problem cruise control has on a hill. You set 80, the road starts to climb, and something has to work out how much more gas the car needs. So I put Mugi in two cars.</p>
+      <div class="film" id="cruise">
+        <header><h4>One hill, two cars</h4><button type="button">Pause</button></header>
+        <div class="steps">
+          <p class="step on">The road is flat and both cars are doing 80. Nobody has to do anything.</p>
+          <p class="step">Here’s the hill. Both cars slow down, and <span class="p-ink">P</span> adds gas because there’s a gap to 80.</p>
+          <p class="step">The first car only has <span class="p-ink">P</span>, and it gets stuck at 72. If the gap closed, P would stop pushing.</p>
+          <p class="step">The second car also has <span class="i-ink">I</span>. It keeps adding gas for as long as we’re too slow, so the car gets back to 80.</p>
+          <p class="step">Now the gap is gone and <span class="p-ink">P</span> has nothing left to do. <span class="i-ink">I</span> is holding the gas for the hill.</p>
+        </div>
+        <div class="lane">
+          <div class="track"><canvas aria-hidden="true"></canvas><p><span>P only</span><span><b>80</b> km/h</span></p></div>
+          <div class="gas"><span>Extra gas</span><div><i>P</i></div></div>
+        </div>
+        <div class="lane">
+          <div class="track"><canvas aria-hidden="true"></canvas><p><span>P and I</span><span><b>80</b> km/h</span></p></div>
+          <div class="gas"><span>Extra gas</span><div><i>P</i><i>I</i></div></div>
+        </div>
       </div>
-      <p>P is 1.2 × 0.3 = 0.36, and it doesn’t move, because the gap doesn’t. If P were all we had, the loop would leave the room at 25.8° all afternoon and never press anything. I adds another 0.08 × 0.3 = 0.024 every five minutes, and after half an hour the two of them get past 0.5. So it presses 25, although the room is exactly as warm as it was at the start.</p>
-      <p>If the room had been a whole degree too warm, P would have been 1.2 by itself, and the loop wouldn’t have needed to wait for I. The 1.2 and the 0.08 are just how much I let each question count.</p>
-      <p>When the room gets down to 25.3° it starts easing back to 26°. It doesn’t switch the AC off, because a modern AC can slow itself down, and that’s gentler and cheaper than stopping and starting.</p>
+      <p>P is short for proportional. It looks at how big the gap is right now. I is short for integral. It looks at how long the gap has been there, by adding it up as time goes by. Use the two together and you have a <em>PI controller</em>.</p>
+      <p>Now swap the car for my living room. The speed is the room temperature, the hill is a hot afternoon and the gas is the AC. Instead of 80, I set it to aim for 25.5°.</p>
+      <p>There’s one difference. You can press a gas pedal a tiny bit more, but the AC’s remote only does whole degrees. So the loop adds P and I into a score, stays on 26° while the score is low, and asks for 25° when it reaches 0.5.</p>
+      <div class="film" id="ac-film">
+        <header><h4>The same idea at home</h4><button type="button">Pause</button></header>
+        <div class="steps">
+          <p class="step on">The AC is on 26° and the room is stuck at 25.8°. That’s 0.3° too warm.</p>
+          <p class="step"><span class="p-ink">P</span> sees the same small gap the whole time, so it doesn’t move. <span class="i-ink">I</span> gets a little bigger every minute.</p>
+          <p class="step">After about half an hour they reach 0.5 together, and the loop asks for 25°.</p>
+          <p class="step">The room cools down, the gap closes, and <span class="p-ink">P</span> lets go.</p>
+          <p class="step">At 25.3° the loop goes back to 26°.</p>
+        </div>
+        <div class="view">
+          <img src="pi/ac-room.jpg" width="1000" height="750" loading="lazy" alt="Mugi lying in front of the sofa in the 3D living room, with the AC on the wall above.">
+          <svg class="air" viewBox="0 0 100 120" preserveAspectRatio="none" aria-hidden="true"><path d="M10 0C10 40 22 70 14 118"/><path d="M30 0C30 40 44 70 38 118"/><path d="M50 0C50 40 66 70 62 118"/><path d="M70 0C70 40 88 70 86 118"/></svg>
+          <span class="set">AC<b>26°</b></span><span class="room-now">Room<b>25.8°</b></span><span class="clock">0 min</span>
+        </div>
+        <div class="score" aria-hidden="true"><i>P</i><i>I</i></div>
+        <div class="terms"><span class="p">P 0.36</span><span class="i">I 0.00</span><span class="sum">0.36</span></div>
+      </div>
+      <p>In numbers, P is 1.2 × 0.3 = 0.36, and I grows by 0.08 × 0.3 = 0.024 every five minutes. If the room had been a whole degree too warm, P would have been 1.2 by itself and there’d have been no need to wait.</p>
+      <p>The loop goes back to 26° and doesn’t switch the AC off, because a modern AC can slow itself down, and that’s gentler and cheaper than stopping and starting.</p>
       <details>
         <summary>What stops the running total from running away?</summary>
         <p>This part matters more than the 1.2 and the 0.08. Once the AC is already at 25° and the loop still wants more, the total stops growing, because the loop won’t ask for anything colder and I’d only be saving up complaints. It’s also capped at ±4. When the AC isn’t cooling it halves every five minutes, so the afternoon doesn’t follow us into the evening. This is called anti-windup.</p>
@@ -251,6 +272,7 @@
     <p>Mugi’s House, a cozy, over-customized smart home. Illustrations and code are the author’s own.</p>
     <nav aria-label="Footer"><a href="../../">Posts</a><a href="../../feed.xml">RSS</a><a href="https://sancerio.github.io/">All projects</a></nav>
   </footer>
-  <script src="demos.js"></script>
+  <script src="demos.js?v=2"></script>
+  <script src="pi.js"></script>
 </body>
 </html>

@@ -23,15 +23,6 @@ demo('ac-frame', (degrees, box) => {
   return [degrees + '°', `${degrees} − 16 = ${degrees - 16}, so byte 8 is ${hex(degrees - 16)}. The check at the end is ${hex(sum)}.`];
 });
 
-demo('pi-demo', (minutes, box) => {
-  const now = 1.2 * 0.3;
-  const memory = 0.08 * 0.3 * minutes / 5;
-  const score = now + memory;
-  box.querySelector('.memory').textContent = memory.toFixed(3);
-  box.querySelector('.score i + i').style.width = memory / 0.6 * 100 + '%';
-  return [minutes + ' min', score.toFixed(3) + (score >= 0.5 ? ', so ask for 25°' : ', so stay at 26°')];
-});
-
 // comfort_score(26.2, humidity, 32) from native_backend/fan_assist.py, in steps of 5%.
 const comfort = [0.316, 0.357, 0.398, 0.439, 0.480, 0.521, 0.562, 0.603, 0.644];
 demo('fan-demo', (humidity, box) => {
