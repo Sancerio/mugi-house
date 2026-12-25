@@ -16,7 +16,7 @@
   <link rel="preload" href="../../assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../../assets/style.css">
   <link rel="icon" href="../../assets/img/favicon.png">
-  <link rel="stylesheet" href="demos.css">
+  <link rel="stylesheet" href="demos.css?v=2">
 </head>
 <body>
   <header class="site-head">
@@ -187,22 +187,29 @@
         <p>Speeds 2, 3 and 5 start at +0.2, +0.4 and +0.6. Once the fan is on 3 it stays there until the score is below +0.25. Without that gap, a reading that wobbles around +0.4 would have the fan changing speed all afternoon. You can play with the other assumptions in Berkeley’s <a href="https://comfort.cbe.berkeley.edu/">thermal comfort tool</a>.</p>
       </details>
 
-      <h3>Why ask for 26° when I want 25.5°?</h3>
-      <p>Because the remote only does whole degrees. The room I want sits right between two buttons, so the question for the Mac mini is when to press 25 and when to go back to 26.</p>
-      <p>Say the AC is already cooling at 26° and the room is stuck at 25.8°. That’s only 0.3° too warm. Would you press the button? I’d probably give it a while first, and that’s what the loop does.</p>
+      <h3>Should it turn the AC down, or wait?</h3>
+      <p>The fan can only move the air that’s already there. If the room itself is too warm, that’s a job for the AC, and the AC is slow. Press the button too early and you’ve cooled a room that was about to get there by itself. Press it too late and you’ve been sitting there feeling warm.</p>
+      <p>The simplest rule would be to pick a temperature and turn the AC down whenever the room goes above it. But that rule can’t tell a room that has just become a little warm from one that’s been a little warm for half an hour. I’d leave the first one alone and do something about the second.</p>
+      <p>So the loop uses a <em>PI controller</em>, the same idea that helps cruise control hold a car’s speed up a hill. It looks at the gap between the room I have and the room I’d like, and asks two questions about it.</p>
+      <ul>
+        <li><strong>P is for proportional. How big is the gap right now?</strong> The further off we are, the harder it pushes.</li>
+        <li><strong>I is for integral. How long has the gap been there?</strong> It keeps a running total, so a small gap that won’t go away gets harder and harder to ignore.</li>
+      </ul>
+      <p>Both of them need a temperature to measure from. I set mine to 25.5°, and you could pick another one and the rest would work the same way. The AC never hears that number, because its remote only does whole degrees. The loop normally asks for 26° and uses the two answers to decide when the room needs some time at 25°.</p>
+      <p>Say the AC is already on 26° and the room is stuck at 25.8°. That’s a gap of 0.3°. Would you press the button? Drag the slider and see when the loop does.</p>
       <div class="demo" id="pi-demo">
-        <h3>Let the room sit at 25.8°</h3>
+        <h3>The room is stuck at 25.8°</h3>
         <label for="minutes">Time waiting <output for="minutes">15 min</output></label>
         <input id="minutes" type="range" min="0" max="30" step="5" value="15">
         <div class="ends"><span>Just now</span><span>30 min</span></div>
         <div class="score" aria-hidden="true"><i></i><i></i></div>
-        <div class="terms"><span>The gap now, 0.360</span><span>The wait, <span class="memory">0.072</span></span></div>
+        <div class="terms"><span>P, how big: 0.360</span><span>I, how long: <span class="memory">0.072</span></span></div>
         <p class="verdict" aria-live="polite">0.432, so stay at 26°</p>
-        <small>It asks for 25° once the score reaches 0.5.</small>
+        <small>P and I add up to one score. At 0.5 the loop asks for 25°.</small>
       </div>
-      <p>At 30 minutes it presses 25, and the room is exactly as warm as it was at the start. All that changed is how long we’ve been waiting.</p>
-      <p>Engineers call this a PI controller. The P is for proportional, and it looks at the gap right now, 1.2 × 0.3 = 0.36. The I is for integral, and it’s a running total of the gap. Every five minutes at 25.8° adds another 0.024, so a stubborn afternoon ends up with more cooling than a warm five minutes.</p>
-      <p>When the room gets down to 25.3° it starts easing back to 26°. It doesn’t switch the AC off at 25.5°, because a modern AC can slow itself down, and that’s gentler and cheaper than stopping and starting.</p>
+      <p>P is 1.2 × 0.3 = 0.36, and it doesn’t move, because the gap doesn’t. If P were all we had, the loop would leave the room at 25.8° all afternoon and never press anything. I adds another 0.08 × 0.3 = 0.024 every five minutes, and after half an hour the two of them get past 0.5. So it presses 25, although the room is exactly as warm as it was at the start.</p>
+      <p>If the room had been a whole degree too warm, P would have been 1.2 by itself, and the loop wouldn’t have needed to wait for I. The 1.2 and the 0.08 are just how much I let each question count.</p>
+      <p>When the room gets down to 25.3° it starts easing back to 26°. It doesn’t switch the AC off, because a modern AC can slow itself down, and that’s gentler and cheaper than stopping and starting.</p>
       <details>
         <summary>What stops the running total from running away?</summary>
         <p>This part matters more than the 1.2 and the 0.08. Once the AC is already at 25° and the loop still wants more, the total stops growing, because the loop won’t ask for anything colder and I’d only be saving up complaints. It’s also capped at ±4. When the AC isn’t cooling it halves every five minutes, so the afternoon doesn’t follow us into the evening. This is called anti-windup.</p>

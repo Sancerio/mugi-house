@@ -28,7 +28,7 @@
 .score i { display: block; background: var(--mint); width: 60%; border-radius: 4px 0 0 4px; }
 .score i + i { background: #ffb454; width: 12%; border-radius: 0; }
 .score::after { content: ""; position: absolute; left: 83.333%; top: -6px; bottom: -6px; width: 2px; background: var(--ink); }
-.score::before { content: "boost"; position: absolute; left: 83.333%; top: -1.6rem; transform: translateX(-50%); font-size: 0.76rem; color: var(--ink-faint); }
+.score::before { content: "press 25"; position: absolute; left: 83.333%; top: -1.6rem; transform: translateX(-50%); font-size: 0.76rem; color: var(--ink-faint); }
 .terms { display: flex; justify-content: space-between; gap: 1rem; font-variant-numeric: tabular-nums; }
 .terms > span:last-child { color: var(--lamp); }
 .terms > span:first-child { color: var(--mint); }
