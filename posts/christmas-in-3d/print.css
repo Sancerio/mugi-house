@@ -1,0 +1,14 @@
+/* What the Mac mini sends and what a Hub adds, as a short film. */
+.film { margin: 2rem 0; padding: 1rem; background: var(--surface); border-radius: 14px; font-family: var(--label); line-height: 1.4; }
+.film header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 0 0 0.35rem; }
+.film h4 { margin: 0; font-size: 1.05rem; }
+.film button { min-height: 44px; min-width: 4.6rem; margin: -0.4rem 0; padding: 0 0.9rem; font: 700 0.82rem/1 var(--label); color: var(--ink); background: var(--fill); border: 0; border-radius: 99px; cursor: pointer; }
+.film button:focus-visible { outline: 3px solid var(--mint); outline-offset: 2px; }
+.film video { display: block; width: 100%; height: auto; margin: 0; border-radius: 10px; }
+/* every caption takes the same room, so nothing below jumps */
+.steps { display: grid; margin: 0 0 0.9rem; }
+.step { grid-area: 1 / 1; margin: 0; color: var(--ink); font-size: 1rem; visibility: hidden; opacity: 0; transition: opacity 0.3s; }
+.step.on { visibility: visible; opacity: 1; }
+.step b { color: var(--mint); }
+article pre { margin: 1.5rem 0; padding: 0.9rem 1rem; overflow-x: auto; background: var(--surface); border-radius: 10px; }
+article pre code { padding: 0; background: none; font-size: 0.82rem; white-space: pre; }

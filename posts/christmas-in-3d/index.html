@@ -15,6 +15,7 @@
   <link rel="preload" href="../../assets/fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="print.css">
   <link rel="icon" href="../../assets/img/favicon.png">
 </head>
 <body>
@@ -25,7 +26,7 @@
 
   <main>
     <article>
-      <p class="meta">December 2026 · about 2 minutes</p>
+      <p class="meta">December 2026 · about 6 minutes</p>
       <h1>It never snows in Singapore, so I made it snow in my living room</h1>
       <p class="lede">It’s 10:30 on a tropical Christmas morning, and it’s snowing outside my living room window. At least, it is on my dashboard.</p>
 
@@ -59,7 +60,48 @@
 
       <h2>Would it run on my old laptop?</h2>
       <p>Barely, at first. I have an older Intel MacBook, and it crawled along at 20 to 24 frames a second. It was drawing the whole room again for every frame, including the sofa, which hasn’t moved all week. Now the things that stay still are drawn carefully once and kept as a picture. Only Mugi, the fan, the snow and whatever else is moving get drawn on top. That brought it up to a smooth 60.</p>
-      <p>The two Nest Hubs aren’t strong enough for any of this, so they keep the flat drawing. They still get the snow.</p>
+
+      <h2>Could a Nest Hub do it too?</h2>
+      <p>When I first wrote this post, it said my two Nest Hubs weren’t strong enough for any of this. They kept the flat drawing, and at least they got the snow. The next morning I asked Claude to try anyway, starting with the one in the living room.</p>
+      <p>The first try was the lightest version of the room, and the Hub froze for 22 seconds just building it. Its graphics chip is fine with simple things, and can fill the whole screen 50 to 60 times a second. When it also has to work out proper light and shading, that drops to 13.</p>
+      <p>So the Hub doesn’t build the room anymore. My Mac mini does, in a browser window nobody sees, and it sends the Hub a picture. The Hub puts that up and only draws the things that move.</p>
+
+      <h3>Is that like half SSR?</h3>
+      <p>That’s what I asked too. With server-side rendering, a server puts the page together so your browser has less to do. The Mac mini is doing the same kind of favor, except that it sends a picture where a web server would send HTML.</p>
+      <p>Older games did this as well. The mansion in the first Resident Evil was mostly a set of pictures made beforehand, and the console drew the characters on top. That’s pretty much my living room now, with fewer zombies.</p>
+      <p>A picture isn’t enough by itself, though. If you just paste snow and a dog on top of a photo, it snows in front of the curtains and the dog looks like a sticker. So the Mac mini sends two more things along with it.</p>
+      <div class="film" id="hub-film">
+        <header><h4>One room, two computers</h4><button type="button">Pause</button></header>
+        <div class="steps">
+          <p class="step" data-from="0"><b>1. The picture.</b> The Mac mini draws the room. There’s no Mugi and no snow, and the fan has no blades.</p>
+          <p class="step" data-from="4.2"><b>2. The distance.</b> The same view again, showing how far away everything is. Lighter is closer.</p>
+          <p class="step" data-from="8.3"><b>3. The light.</b> Seven white balls, to show how the light falls in different parts of the room.</p>
+          <p class="step" data-from="12.7"><b>4. The Hub’s part.</b> It only draws Mugi, the fan blades and the snow.</p>
+          <p class="step on" data-from="17.1"><b>5. All together.</b> The snow stays outside, and Mugi gets the light of the room he’s in.</p>
+        </div>
+        <video muted loop playsinline preload="metadata" width="1280" height="750" poster="../../assets/img/christmas/hub-print.jpg" aria-label="The 3D living room taken apart into a picture, a distance map, seven white balls and the moving things, then put back together">
+          <source src="../../assets/video/hub-print.mp4" type="video/mp4">
+        </video>
+      </div>
+
+      <h3>How does the snow know to stay outside?</h3>
+      <p>It looks at the second picture. A graphics chip keeps a note of how far away each pixel is, called the depth buffer, and it skips anything that’s behind what’s already there. Normally you fill it by drawing the whole room, which is the part the Hub can’t do. So we fill it straight from the Mac mini’s picture:</p>
+      <pre><code>vec2 d = texture2D(tDepth, q).rg;
+gl_FragDepth = dot(
+  d, vec2(65280., 255.)
+) / 65535.;</code></pre>
+      <p>The distance is split over red and green because one color only has 256 steps, and that’s too few for a room with a city behind it. Two of them give 65,536. After that the chip acts as if the whole room had been drawn. A snowflake behind the window frame is farther away than the frame, so it gets skipped.</p>
+
+      <h3>What are the white balls for?</h3>
+      <p>Light is the expensive part, so the Hub doesn’t work it out at all. The Mac mini places a white ball in seven spots, five of them along the floor where Mugi walks, and draws each one in the light of the room. The ball next to the Christmas tree comes out a little orange.</p>
+      <p>Then the Hub can just look it up. If a bit of Mugi’s fur faces left, it gets the color from the left side of the nearest ball. When he walks from one ball to the next, the Hub blends the two, so he picks up a bit of orange as he gets close to the tree.</p>
+      <p>All of that is about 190 KB, and it takes the Mac mini around five seconds to make. It makes a new set when the light or the weather changes, and as the sun moves. It also guesses that I’ll touch the light switch next, so it draws that version ahead of time.</p>
+
+      <h3>Then why was it still slow?</h3>
+      <p>With all that in place, the Hub was drawing 23 frames a second, and the 3D had nothing to do with it. When Mugi is in the other room, the Hub shows a small badge to say so, with a tiny moving Mugi on it. That badge made the browser paint the page again and again. Without it, the same page ran at 58.</p>
+      <p>His sleeping Zs were doing the same thing. They kept moving while he was awake, when nobody could see them. The flat drawing had been paying for that all along.</p>
+      <p>There was also an 11-second freeze the first time the page opened after an update, while the chip learned how to draw all the materials at once. Now it learns them one at a time, and the freeze is down to about a second.</p>
+      <p>The living room Hub now draws 33 to 39 frames a second when Mugi is running around. The flat drawing managed about 25, so the 3D room is actually the smoother one. It isn’t perfect. You still see the flat drawing for the first 10 to 20 seconds, and when I turn on the lamp, the room can take about five seconds to notice.</p>
 
       <div class="note">
         <p>Merry Christmas from me and Mugi. He has asked me to point out that the presents aren’t real either.</p>
@@ -75,5 +117,6 @@
     <p>Mugi’s House, a cozy, over-customized smart home. Illustrations and code are the author’s own.</p>
     <nav aria-label="Footer"><a href="../../">Posts</a><a href="../../feed.xml">RSS</a><a href="https://sancerio.github.io/">All projects</a></nav>
   </footer>
+  <script src="print.js"></script>
 </body>
 </html>
