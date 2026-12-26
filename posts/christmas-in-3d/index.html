@@ -95,13 +95,14 @@ gl_FragDepth = dot(
       <h3>What are the white balls for?</h3>
       <p>Light is the expensive part, so the Hub doesn’t work it out at all. The Mac mini places a white ball in seven spots, five of them along the floor where Mugi walks, and draws each one in the light of the room. The ball next to the Christmas tree comes out a little orange.</p>
       <p>Then the Hub can just look it up. If a bit of Mugi’s fur faces left, it gets the color from the left side of the nearest ball. When he walks from one ball to the next, the Hub blends the two, so he picks up a bit of orange as he gets close to the tree.</p>
-      <p>All of that is about 190 KB, and it takes the Mac mini around five seconds to make. It makes a new set when the light or the weather changes, and as the sun moves. It also guesses that I’ll touch the light switch next, so it draws that version ahead of time.</p>
+      <p>All of that is about 190 KB, and it takes the Mac mini around five seconds to make. At first that meant I’d tap the lamp and then stand there waiting for the room to notice. It turned out that nearly all of that time went into opening the hidden browser and loading the room, and once it’s open, one more picture only takes about a quarter of a second.</p>
+      <p>So now it draws everything I might tap next while it’s there. In the living room that’s eight versions, with the lamp off or in one of its three colors, and each of those with the TV on and off. When I tap the lamp on the Hub, the right picture is already waiting. The new light starts to show about a third of a second after the lamp switches, and then it fades in.</p>
 
       <h3>Then why was it still slow?</h3>
       <p>With all that in place, the Hub was drawing 23 frames a second, and the 3D had nothing to do with it. When Mugi is in the other room, the Hub shows a small badge to say so, with a tiny moving Mugi on it. That badge made the browser paint the page again and again. Without it, the same page ran at 58.</p>
       <p>His sleeping Zs were doing the same thing. They kept moving while he was awake, when nobody could see them. The flat drawing had been paying for that all along.</p>
       <p>There was also an 11-second freeze the first time the page opened after an update, while the chip learned how to draw all the materials at once. Now it learns them one at a time, and the freeze is down to about a second.</p>
-      <p>The living room Hub now draws 33 to 39 frames a second when Mugi is running around. The flat drawing managed about 25, so the 3D room is actually the smoother one. It isn’t perfect. You still see the flat drawing for the first 10 to 20 seconds, and when I turn on the lamp, the room can take about five seconds to notice.</p>
+      <p>The living room Hub now draws 33 to 39 frames a second when Mugi is running around. The flat drawing managed about 25, so the 3D room is actually the smoother one. It isn’t perfect. You still see the flat drawing for the first 10 to 20 seconds, and if the weather changes or the AC comes on, the Hub has to wait for a new picture.</p>
 
       <div class="note">
         <p>Merry Christmas from me and Mugi. He has asked me to point out that the presents aren’t real either.</p>
