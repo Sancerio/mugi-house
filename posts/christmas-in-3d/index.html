@@ -26,7 +26,7 @@
 
   <main>
     <article>
-      <p class="meta">December 2026 · about 6 minutes</p>
+      <p class="meta">December 2026 · about 7 minutes</p>
       <h1>It never snows in Singapore, so I made it snow in my living room</h1>
       <p class="lede">It’s 10:30 on a tropical Christmas morning, and it’s snowing outside my living room window. At least, it is on my dashboard.</p>
 
@@ -93,8 +93,23 @@ gl_FragDepth = dot(
       <p>The distance is split over red and green because one color only has 256 steps, and that’s too few for a room with a city behind it. Two of them give 65,536. After that the chip acts as if the whole room had been drawn. A snowflake behind the window frame is farther away than the frame, so it gets skipped.</p>
 
       <h3>What are the white balls for?</h3>
-      <p>Light is the expensive part, so the Hub doesn’t work it out at all. The Mac mini places a white ball in seven spots, five of them along the floor where Mugi walks, and draws each one in the light of the room. The ball next to the Christmas tree comes out a little orange.</p>
-      <p>Then the Hub can just look it up. If a bit of Mugi’s fur faces left, it gets the color from the left side of the nearest ball. When he walks from one ball to the next, the Hub blends the two, so he picks up a bit of orange as he gets close to the tree.</p>
+      <p>Light is the expensive part, so the Hub doesn’t work it out at all. It copies it from a ball.</p>
+      <p>Imagine holding a white ping-pong ball next to the Christmas tree at night. The side facing the tree looks orange, and the side facing the window looks a bit blue. The ball is plain white, so any color you see on it is just the light coming from that direction.</p>
+      <div class="film" id="ball-film">
+        <header><h4>How a ball lights a dog</h4><button type="button">Pause</button></header>
+        <div class="steps">
+          <p class="step" data-from="0"><b>1.</b> The ball is white. The orange on it comes from the tree, and the blue comes from the window.</p>
+          <p class="step" data-from="4.5"><b>2.</b> Here’s Mugi without any of that light. He looks like a sticker.</p>
+          <p class="step on" data-from="7.2"><b>3.</b> Now the Hub copies the ball. His left gets the color on the ball’s left, and his right gets the color on its right.</p>
+          <p class="step" data-from="11.5"><b>4.</b> As he walks, the Hub fades from one ball to the next.</p>
+          <p class="step" data-from="17"><b>5.</b> By the window he’s blue, and the Hub never had to work out any light.</p>
+        </div>
+        <video muted loop playsinline preload="metadata" width="1280" height="750" poster="../../assets/img/christmas/ball-walk.jpg" aria-label="Mugi sits under a white ball by the Christmas tree and takes on its orange and blue sides, then walks past two more balls to the window and turns blue">
+          <source src="../../assets/video/ball-walk.mp4" type="video/mp4">
+        </video>
+      </div>
+      <p>The Mac mini does this with seven pretend balls. Five are along the floor where Mugi walks, one is up by the fan, and one is out on the balcony. It draws each one in the light of the room and sends them over as tiny pictures, 48 pixels wide. You never see them on the Hub, and I’ve turned the colors up in the animation because the real ones are more subtle.</p>
+      <p>Then lighting Mugi is just a matter of looking things up. For every bit of fur, the Hub checks which way it faces and takes the color from that side of the ball. Games do this too, and they call them light probes.</p>
       <p>All of that is about 190 KB, and it takes the Mac mini around five seconds to make. At first that meant the lamp could be on for five seconds before the room on the Hub noticed. It turned out that nearly all of that time went into opening the hidden browser and loading the room, and once it’s open, one more picture only takes about a quarter of a second.</p>
       <p>So now it draws everything I might tap next while it’s there. In the living room that’s eight versions, with the lamp off or in one of its three colors, and each of those with the TV on and off. When I tap the lamp on the Hub, the right picture is already waiting. The new light starts to show about a third of a second after the lamp switches, and then it fades in.</p>
 
@@ -102,7 +117,7 @@ gl_FragDepth = dot(
       <p>With all that in place, the Hub was drawing 23 frames a second, and the 3D had nothing to do with it. When Mugi is in the other room, the Hub shows a small badge to say so, with a tiny moving Mugi on it. That badge made the browser paint the page again and again. Without it, the same page ran at 58.</p>
       <p>His sleeping Zs were doing the same thing. They kept moving while he was awake, when nobody could see them. The flat drawing had been paying for that all along.</p>
       <p>There was also an 11-second freeze the first time the page opened after an update, while the chip learned how to draw all the materials at once. Now it learns them one at a time, and the freeze is down to about a second.</p>
-      <p>The living room Hub now draws 33 to 39 frames a second when Mugi is running around. The flat drawing managed about 25, so the 3D room is actually the smoother one. It isn’t perfect. You still see the flat drawing for the first 10 to 20 seconds, and if the weather changes or the AC comes on, the Hub has to wait for a new picture.</p>
+      <p>The living room Hub now draws 33 to 45 frames a second when Mugi is running around. The flat drawing managed about 25, so the 3D room is actually the smoother one. It isn’t perfect. If the weather changes or the AC comes on, the Hub still has to wait for a new picture.</p>
 
       <div class="note">
         <p>Merry Christmas from me and Mugi. He has asked me to point out that the presents aren’t real either.</p>
